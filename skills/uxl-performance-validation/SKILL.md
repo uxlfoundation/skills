@@ -1,6 +1,6 @@
 ---
 name: uxl-performance-validation
-description: "Use for cross-UXL correctness and performance evidence: creating benchmark plans, comparing CPU/GPU or old/new code paths, selecting representative problem sizes, accounting for transfer/setup costs, measuring asynchronous work correctly, setting numerical tolerances, reporting speedups, profiling bottlenecks, and preventing unsupported performance claims."
+description: "Use for cross-UXL correctness and performance evidence: creating benchmark plans, comparing CPU/GPU or old/new code paths, selecting representative problem sizes, accounting for transfer/setup costs, measuring asynchronous work correctly, setting numerical tolerances, reporting speedups, profiling bottlenecks, and preventing unsupported performance claims. Includes slowdowns under container CPU quotas or cgroup limits."
 ---
 
 # UXL Performance Validation

@@ -1,6 +1,6 @@
 ---
 name: uxl-onetbb
-description: "Use for oneAPI Threading Building Blocks (oneTBB) C++ parallelism work: selecting parallel_for, parallel_reduce, parallel_scan, parallel_pipeline, flow graph, task_group, task_arena, global_control, concurrent containers, scalable allocators, migration from legacy TBB, and diagnosing races, oversubscription, grainsize, affinity, or scheduler behavior."
+description: "Use for oneAPI Threading Building Blocks (oneTBB) C++ parallelism work: selecting parallel_for, parallel_reduce, parallel_scan, parallel_pipeline, flow graph, task_group, task_arena, global_control, concurrent containers, scalable allocators, migration from legacy TBB, and diagnosing races, oversubscription, grainsize, affinity, or scheduler behavior. For timing evidence or slowdowns under container CPU limits, use uxl-performance-validation."
 ---
 
 # UXL oneTBB
