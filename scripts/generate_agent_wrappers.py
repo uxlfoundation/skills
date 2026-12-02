@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     "CLAUDE.md": """# Claude Code Instructions
 
-This repository builds UXL Foundation agent skills. Read `AGENTS.md` first; it is the canonical instruction file.
+This repository builds UXL Foundation agent skills. `AGENTS.md` is the canonical instruction file:
+
+@AGENTS.md
 
 Instruction precedence: when this wrapper and `AGENTS.md` differ, follow `AGENTS.md`.
 
