@@ -1,0 +1,170 @@
+{
+  "description": "Implicit trigger prompts: each skill's eval prompts with the leading 'Use $<skill> to' removed, so a run checks whether an agent picks the right skill on its own. expected_skill is the skill that should load.",
+  "queries": [
+    {
+      "query_id": "oneccl-hang-triage",
+      "text": "Triage a distributed training job where allreduce hangs on four ranks.",
+      "expected_skill": "uxl-oneccl"
+    },
+    {
+      "query_id": "oneccl-api-choice",
+      "text": "Choose between oneCCL C++ API and NCCL-like C API for a new example.",
+      "expected_skill": "uxl-oneccl"
+    },
+    {
+      "query_id": "oneccl-async-wait",
+      "text": "Review code that submits async allreduce then immediately consumes the destination buffer.",
+      "expected_skill": "uxl-oneccl"
+    },
+    {
+      "query_id": "oneccl-zero-count-alltoallv",
+      "text": "Review a topology alltoallv implementation where the final peer has count zero and the code still derives its send, receive, and in-place temporary pointers from cumulative offsets.",
+      "expected_skill": "uxl-oneccl"
+    },
+    {
+      "query_id": "onedal-path-selection",
+      "text": "Decide whether an existing sklearn KMeans script should use scikit-learn-intelex or native oneDAL C++.",
+      "expected_skill": "uxl-onedal"
+    },
+    {
+      "query_id": "onedal-distributed-warning",
+      "text": "Review a proposal to switch a batch PCA workflow to distributed mode for speed.",
+      "expected_skill": "uxl-onedal"
+    },
+    {
+      "query_id": "onedal-table-layout",
+      "text": "Debug changed model quality after converting input arrays to oneDAL tables.",
+      "expected_skill": "uxl-onedal"
+    },
+    {
+      "query_id": "onednn-primitive-plan",
+      "text": "Plan a oneDNN matmul integration for fp32 tensors on CPU, including memory descriptors, correctness validation, and when to use benchdnn.",
+      "expected_skill": "uxl-onednn"
+    },
+    {
+      "query_id": "onednn-fusion-review",
+      "text": "Review a proposal to fuse convolution, bias, and ReLU before there is an unfused reference test.",
+      "expected_skill": "uxl-onednn"
+    },
+    {
+      "query_id": "onednn-regression-triage",
+      "text": "Triage a oneDNN performance regression after a layout change introduced extra reorders.",
+      "expected_skill": "uxl-onednn"
+    },
+    {
+      "query_id": "onednn-benchdnn-mode-triage",
+      "text": "Triage a fused-convolution benchdnn case that passes correctness mode but crashes in run and simulation modes.",
+      "expected_skill": "uxl-onednn"
+    },
+    {
+      "query_id": "onedpl-policy-choice",
+      "text": "Decide whether to use host execution policies or a SYCL device policy for sorting a vector.",
+      "expected_skill": "uxl-onedpl"
+    },
+    {
+      "query_id": "onedpl-device-sync",
+      "text": "Debug wrong results after a device algorithm writes data that is immediately read on host.",
+      "expected_skill": "uxl-onedpl"
+    },
+    {
+      "query_id": "onedpl-porting",
+      "text": "Port a std::transform plus std::reduce sequence to oneDPL on GPU.",
+      "expected_skill": "uxl-onedpl"
+    },
+    {
+      "query_id": "onedpl-stable-ordering",
+      "text": "Review a host-parallel key sort when equal-key records must retain arrival order.",
+      "expected_skill": "uxl-onedpl"
+    },
+    {
+      "query_id": "onemath-dispatch-choice",
+      "text": "Choose between runtime dispatch and compile-time dispatch for an app that runs BLAS GEMM on CPU and NVIDIA GPU.",
+      "expected_skill": "uxl-onemath"
+    },
+    {
+      "query_id": "onemath-build-failure",
+      "text": "Diagnose a CMake build that cannot find oneMath after the user switched from icpx to clang++.",
+      "expected_skill": "uxl-onemath"
+    },
+    {
+      "query_id": "onemath-rng-device-api",
+      "text": "Advise whether RNG should be called from host code or inside a SYCL kernel.",
+      "expected_skill": "uxl-onemath"
+    },
+    {
+      "query_id": "onemath-new-backend-plan",
+      "text": "Plan adding a new BLAS backend wrapper for a third-party library.",
+      "expected_skill": "uxl-onemath"
+    },
+    {
+      "query_id": "onemath-runtime-library-missing",
+      "text": "Triage an app that links ONEMATH::onemath successfully but fails at runtime when selecting an NVIDIA GPU.",
+      "expected_skill": "uxl-onemath"
+    },
+    {
+      "query_id": "onetbb-loop-choice",
+      "text": "Parallelize a CPU loop that writes to a shared histogram.",
+      "expected_skill": "uxl-onetbb"
+    },
+    {
+      "query_id": "onetbb-flow-graph",
+      "text": "Choose a oneTBB pattern for a three-stage image pipeline with bounded I/O and CPU-heavy processing.",
+      "expected_skill": "uxl-onetbb"
+    },
+    {
+      "query_id": "onetbb-oversubscription",
+      "text": "Diagnose slower performance after adding oneTBB inside an app that already owns a thread pool.",
+      "expected_skill": "uxl-onetbb"
+    },
+    {
+      "query_id": "onetbb-flow-failure-capacity",
+      "text": "Repair a multi-stage flow graph where each admitted job owns a scarce scratch lease, individual stages can fail, and failures sometimes strand capacity so later jobs hang.",
+      "expected_skill": "uxl-onetbb"
+    },
+    {
+      "query_id": "onetbb-grainsize-affinity-evidence",
+      "text": "Investigate a cheap parallel loop that regressed with grainsize 1 and whose timings also change when the process spans NUMA nodes.",
+      "expected_skill": "uxl-onetbb"
+    },
+    {
+      "query_id": "perf-claim-review",
+      "text": "Review a claim that a GPU path is faster based on one tiny input and no synchronization.",
+      "expected_skill": "uxl-performance-validation"
+    },
+    {
+      "query_id": "perf-report-plan",
+      "text": "Design a benchmark report for a oneMath backend change.",
+      "expected_skill": "uxl-performance-validation"
+    },
+    {
+      "query_id": "perf-floating-point",
+      "text": "Handle different floating point reduction results between CPU and GPU implementations.",
+      "expected_skill": "uxl-performance-validation"
+    },
+    {
+      "query_id": "perf-container-cgroup-concurrency",
+      "text": "Triage a oneTBB service that slows down in a Docker container configured with --cpus=2 even though the process reports eight online CPUs.",
+      "expected_skill": "uxl-performance-validation"
+    },
+    {
+      "query_id": "sycl-configure-failure",
+      "text": "Diagnose a CMake configure failure after changing CMAKE_CXX_COMPILER from icpx to clang++.",
+      "expected_skill": "uxl-sycl-build-debug"
+    },
+    {
+      "query_id": "sycl-device-not-found",
+      "text": "Debug a sample that builds but cannot find a GPU at runtime.",
+      "expected_skill": "uxl-sycl-build-debug"
+    },
+    {
+      "query_id": "sycl-link-error",
+      "text": "Troubleshoot unresolved symbols when linking a oneMath compile-time dispatch example.",
+      "expected_skill": "uxl-sycl-build-debug"
+    },
+    {
+      "query_id": "sycl-onednn-threading-runtime-composition",
+      "text": "Diagnose a oneDNN CPU example that intermittently crashes when the library was built for the SYCL/TBB CPU runtime but the application also enables OpenMP. The example becomes stable when oneDNN verbose logging is enabled.",
+      "expected_skill": "uxl-sycl-build-debug"
+    }
+  ]
+}
