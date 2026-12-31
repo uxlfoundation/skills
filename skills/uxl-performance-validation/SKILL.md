@@ -19,6 +19,8 @@ Help an agent turn "this should be faster" into repeatable evidence: correctness
 6. Run multiple iterations and report variance or confidence.
 7. Profile only after a repeatable regression or speedup is visible.
 
+Use [summarize_runs.py](scripts/summarize_runs.py) to report run counts, median timings, and recorded correctness statuses by case and variant from a CSV with `case,variant,seconds,correct` columns.
+
 ## Library-Specific Hooks
 
 - oneDNN: prefer `benchdnn` or existing primitive benchmarks when available.
@@ -74,3 +76,4 @@ When delivering validation work, include:
 ## References
 
 Read [benchmark contract](references/benchmark-contract.md) when designing a new benchmark or reviewing a performance claim.
+Use [official sources](references/official-sources.md) to find project-specific benchmark guidance and verify current commands.
