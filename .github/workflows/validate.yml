@@ -111,6 +111,36 @@ jobs:
           CSV
           python skills/uxl-performance-validation/scripts/summarize_runs.py /tmp/uxl_perf_smoke.csv
 
+  dokimi:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install dokimi==0.3.0
+      - name: Check the skill catalog
+        run: |
+          dokimi catalog eval "$GITHUB_WORKSPACE" --tier static \
+            --out-dir "$RUNNER_TEMP/dokimi/catalog"
+      - name: Check that oneTBB verifiers reject the untouched task
+        run: |
+          dokimi tasks run \
+            --tasks-root "$GITHUB_WORKSPACE/evaluation/harbor/tasks" \
+            --tasks onetbb-histogram-local-aggregation,onetbb-bounded-image-flow-graph \
+            --harness docker-oracle,docker-null \
+            --out-dir "$RUNNER_TEMP/dokimi/null-check"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dokimi-checks
+          path: ${{ runner.temp }}/dokimi
+          retention-days: 30
+
   agentic-adapters:
     runs-on: ubuntu-latest
     steps:
